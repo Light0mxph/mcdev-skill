@@ -1,0 +1,11 @@
+# Alternativa a plugin.yml para Paper 1.20.5+. Usa SOLO UNO de los dos.
+# Nota: paper-plugin.yml NO declara 'commands:'/'permissions:' como el clásico;
+# los comandos se registran por la lifecycle API (Brigadier). Para algo portable
+# y simple, usa plugin.yml. Este archivo queda como referencia del formato moderno.
+name: ExamplePlugin
+version: '${version}'
+main: com.example.plugin.ExamplePlugin
+api-version: '1.21'
+author: example
+description: Plugin de ejemplo generado por mcdev
+folia-supported: false

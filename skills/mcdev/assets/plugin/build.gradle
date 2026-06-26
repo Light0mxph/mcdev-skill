@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '8.3.5'
+}
+
+group = project.property('group')
+version = project.property('version')
+
+def targetJava = project.property('javaVersion') as int
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(targetJava)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' } // Paper / Folia
+    // maven { url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' } // Spigot
+}
+
+dependencies {
+    // API del server: la provee el server en runtime → compileOnly, NO se empaqueta.
+    compileOnly "io.papermc.paper:paper-api:${project.property('mcVersion')}-R0.1-SNAPSHOT"
+    // Libs que SÍ van dentro del jar: usa implementation + relocate en shadowJar.
+    // implementation 'com.zaxxer:HikariCP:5.1.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = targetJava
+}
+
+processResources {
+    def props = [version: version]
+    inputs.properties props
+    filteringCharset 'UTF-8'
+    filesMatching(['plugin.yml', 'paper-plugin.yml']) {
+        expand props
+    }
+}
+
+shadowJar {
+    archiveClassifier = '' // reemplaza el jar normal como artefacto a desplegar
+    // SIEMPRE relocar cada lib embebida para no chocar con otros plugins:
+    // relocate 'com.zaxxer.hikari', 'com.example.plugin.libs.hikari'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+build.dependsOn shadowJar

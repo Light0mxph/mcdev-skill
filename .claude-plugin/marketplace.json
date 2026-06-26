@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "mcdev",
+  "description": "Skill experta en desarrollo Minecraft Java + Gradle para Claude Code.",
+  "owner": {
+    "name": "Light0mxph",
+    "url": "https://github.com/Light0mxph"
+  },
+  "plugins": [
+    {
+      "name": "mcdev",
+      "description": "Experto Minecraft Java + Gradle: plugins, proxies y mods. Solo Java + Gradle, nada de Maven ni Kotlin.",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}

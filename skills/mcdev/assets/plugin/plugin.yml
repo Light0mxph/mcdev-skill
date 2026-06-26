@@ -1,0 +1,16 @@
+name: ExamplePlugin
+version: '${version}'
+main: com.example.plugin.ExamplePlugin
+api-version: '1.21'
+author: example
+description: Plugin de ejemplo generado por mcdev
+folia-supported: false   # poner true SOLO si cumple reference/folia.md
+commands:
+  example:
+    description: Comando de ejemplo
+    usage: /example
+    permission: example.use
+permissions:
+  example.use:
+    description: Permite usar /example
+    default: true

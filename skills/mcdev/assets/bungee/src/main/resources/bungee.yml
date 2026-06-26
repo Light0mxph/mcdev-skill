@@ -1,0 +1,4 @@
+name: ExampleProxy
+main: com.example.proxy.ExampleProxyPlugin
+version: '${version}'
+author: example

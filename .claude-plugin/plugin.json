@@ -1,0 +1,9 @@
+{
+  "name": "mcdev",
+  "description": "Experto en desarrollo Minecraft Java con Gradle: plugins (Bukkit/Spigot/Paper/Purpur/Folia), proxies (BungeeCord/Velocity) y mods (Fabric/Forge/NeoForge). Stack fijo: solo Java + Gradle.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Light0mxph",
+    "url": "https://github.com/Light0mxph"
+  }
+}
